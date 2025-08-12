@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+  </head>
+  <body>
+    <h2>Nhập Dữ Liệu</h2>
+    <form id="myForm">
+      <label for="am">AM:</label><br>
+      <input type="text" id="am" name="am"><br>
+      
+      <label for="store_code">Store code:</label><br>
+      <input type="text" id="store_code" name="store_code"><br>
+      
+      <label for="store">Store:</label><br>
+      <input type="text" id="store" name="store"><br>
+      
+      <label for="city">City:</label><br>
+      <input type="text" id="city" name="city"><br>
+      
+      <label for="nhan_su_hien_tai">Nhân sự hiện tại:</label><br>
+      <input type="text" id="nhan_su_hien_tai" name="nhan_su_hien_tai"><br>
+      
+      <label for="so_nhan_su_can_tuyen_dung">Số nhân sự cần tuyển dụng:</label><br>
+      <input type="text" id="so_nhan_su_can_tuyen_dung" name="so_nhan_su_can_tuyen_dung"><br>
+      
+      <label for="note">Note:</label><br>
+      <textarea id="note" name="note"></textarea><br>
+
+      <label for="tuoi_ve_bo">Tuổi về bờ bao nhiêu ngày:</label><br>
+      <input type="text" id="tuoi_ve_bo" name="tuoi_ve_bo"><br>
+      
+      <button type="submit">Lưu Dữ Liệu</button>
+    </form>
+    <div id="status"></div>
+
+    <script>
+      document.getElementById('myForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        var form = e.target;
+        var data = {};
+        for (var i = 0; i < form.elements.length; i++) {
+          if (form.elements[i].name) {
+            data[form.elements[i].name] = form.elements[i].value;
+          }
+        }
+        
+        google.script.run
+          .withSuccessHandler(function(message) {
+            document.getElementById('status').innerText = message;
+            form.reset();
+          })
+          .luuDuLieu(data);
+      });
+    </script>
+  </body>
+</html>
